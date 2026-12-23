@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAPOO 咖波 × 政府與跨界聯名全紀錄</title>
+  <style>
+    :root {
+      --capoo-blue: #55b7e6;
+      --capoo-dark-blue: #2b82b8;
+      --capoo-light-blue: #e3f5fd;
+      --capoo-pink: #ff8da1;
+      --capoo-yellow: #ffd966;
+      --bg-cream: #fffdf7;
+      --ink-color: #2c353d;
+      --card-shadow: 5px 5px 0px #2c353d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--capoo-light-blue);
+      background-image: radial-gradient(#bde3f7 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--ink-color);
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      width: 100%;
+      max-width: 1320px;
+      align-items: start;
+    }
+
+    .browser-window {
+      background: var(--bg-cream);
+      border: 3.5px solid var(--ink-color);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0px var(--ink-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 86vh;
+      min-height: 640px;
+    }
+
+    .browser-header {
+      background: #f0f4f8;
+      border-bottom: 3.5px solid var(--ink-color);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink-color);
+    }
+    .dot.red { background: #ff7675; }
+    .dot.yellow { background: #ffeaa7; }
+    .dot.green { background: #55efc4; }
+
+    .nav-arrows {
+      font-weight: 900;
+      color: #7f8c8d;
+      letter-spacing: 2px;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .address-bar {
+      flex: 1;
+      background: #ffffff;
+      border: 2.5px solid var(--ink-color);
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: 13px;
+      color: #576574;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-banner {
+      background: var(--capoo-blue);
+      border-bottom: 3.5px solid var(--ink-color);
+      padding: 20px 24px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .hero-text h1 {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #ffffff;
+      text-shadow: 3px 3px 0px var(--ink-color), -1px -1px 0px var(--ink-color), 1px -1px 0px var(--ink-color), -1px 1px 0px var(--ink-color);
+      line-height: 1;
+    }
+
+    .hero-text p {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-color);
+      background: var(--capoo-yellow);
+      display: inline-block;
+      padding: 3px 10px;
+      border: 2px solid var(--ink-color);
+      border-radius: 12px;
+    }
+
+    .capoo-mascot {
+      width: 120px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+
+    .filter-bar {
+      padding: 12px 20px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid var(--ink-color);
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--capoo-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0px var(--ink-color);
+    }
+
+    .list-container {
+      padding: 16px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .list-item {
+      background: #ffffff;
+      border: 3px solid var(--ink-color);
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 3px 3px 0px var(--ink-color);
+    }
+
+    .list-item:hover {
+      background: #f0f9ff;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--ink-color);
+    }
+
+    .list-item.active {
+      background: var(--capoo-yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--ink-color);
+    }
+
+    .list-item.active::after {
+      content: "➔";
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink-color);
+      margin-left: 10px;
+    }
+
+    .item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-agency {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--capoo-dark-blue);
+    }
+
+    .list-item.active .item-agency {
+      color: var(--ink-color);
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-color);
+    }
+
+    .detail-canvas {
+      position: relative;
+      flex: 1;
+      padding: 24px;
+      background-color: #faf6eb;
+      background-image: linear-gradient(#e8e2d2 1px, transparent 1px),
+                        linear-gradient(90deg, #e8e2d2 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+    }
+
+    .collage-box {
+      position: absolute;
+      border: 3.5px solid var(--ink-color);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .collage-box.animate {
+      transform: scale(0.96);
+      opacity: 0.75;
+    }
+
+    .box-left {
+      top: 6%;
+      left: 5%;
+      width: 44%;
+      height: 76%;
+      background: var(--capoo-blue);
+      color: #fff;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .box-left .badge-index {
+      background: var(--ink-color);
+      color: var(--capoo-yellow);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+
+    .box-left .agency-block {
+      margin-top: 16px;
+    }
+
+    .box-left .agency-label {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .box-left .agency-name {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-top: 4px;
+      text-shadow: 2px 2px 0px var(--ink-color);
+    }
+
+    .box-left .footer-tag {
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(44, 53, 61, 0.25);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .box-top-right {
+      top: 4%;
+      right: 5%;
+      width: 46%;
+      height: 33%;
+      background: var(--capoo-pink);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .box-top-right .cat-label {
+      font-size: 12px;
+      font-weight: 800;
+      background: #fff;
+      border: 2px solid var(--ink-color);
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .box-top-right .cat-value {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 2px 2px 0px var(--ink-color);
+    }
+
+    .box-center {
+      top: 28%;
+      left: 22%;
+      width: 58%;
+      height: 46%;
+      background: #ffffff;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .box-center .activity-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--capoo-dark-blue);
+      border-bottom: 3px dashed var(--capoo-blue);
+      padding-bottom: 8px;
+    }
+
+    .box-center .activity-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--ink-color);
+      overflow-y: auto;
+    }
+
+    .box-bottom-right {
+      bottom: 5%;
+      right: 6%;
+      width: 38%;
+      height: 28%;
+      background: var(--capoo-yellow);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .box-bottom-right:active {
+      transform: scale(0.95);
+    }
+
+    .stamp-circle {
+      border: 3px dashed var(--ink-color);
+      border-radius: 50%;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      background: #fff;
+      transform: rotate(-8deg);
+      transition: transform 0.2s;
+    }
+
+    .box-bottom-right.stamped .stamp-circle {
+      background: var(--capoo-pink);
+      color: #fff;
+      border-style: solid;
+      transform: rotate(6deg) scale(1.08);
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .browser-window { height: auto; min-height: 560px; }
+      .detail-canvas { min-height: 540px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="workspace">
+    <section class="browser-window">
+      <div class="browser-header">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="nav-arrows">&lt; &gt;</div>
+        <div class="address-bar">https://capoo-collab.tw/projects</div>
+      </div>
+
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>CAPOO</h1>
+          <p>🐾 政府機關 × 公益跨界聯名圖鑑</p>
+        </div>
+        <svg class="capoo-mascot" viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 72 Q35 86 42 86 Q48 86 48 72" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M62 74 Q62 88 69 88 Q75 88 75 74" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M90 72 Q90 86 97 86 Q103 86 103 72" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M22 52 C22 22, 118 22, 118 52 C118 72, 102 76, 70 76 C38 76, 22 72, 22 52 Z" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5"/>
+          <path d="M36 30 L28 10 L50 23 Z" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M104 30 L112 10 L90 23 Z" fill="#55b7e6" stroke="#2c353d" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M40 42 Q46 36 52 42" fill="none" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M88 42 Q94 36 100 42" fill="none" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="38" cy="49" rx="6" ry="3.5" fill="#ff8da1"/>
+          <ellipse cx="102" cy="49" rx="6" ry="3.5" fill="#ff8da1"/>
+          <path d="M58 47 Q64 53 70 47 Q76 53 82 47" fill="none" stroke="#2c353d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M63 50 Q70 63 77 50 Z" fill="#ff7675" stroke="#2c353d" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="list-container" id="activityList"></div>
+    </section>
+
+    <section class="browser-window">
+      <div class="browser-header">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="nav-arrows">&lt; &gt;</div>
+        <div class="address-bar" id="detailUrl">https://capoo-collab.tw/project/1</div>
+      </div>
+
+      <div class="detail-canvas">
+        <div class="collage-box box-left" id="boxLeft">
+          <div>
+            <span class="badge-index" id="detailIndex">NO. 01</span>
+            <div class="agency-block">
+              <div class="agency-label">合作單位 / 機關</div>
+              <div class="agency-name" id="detailAgency">中華郵政</div>
+            </div>
+          </div>
+          <div class="footer-tag">🐾 咖波官方聯名檔案</div>
+        </div>
+
+        <div class="collage-box box-top-right" id="boxTopRight">
+          <div class="cat-label">領域類別</div>
+          <div class="cat-value" id="detailCategory">郵政與交通</div>
+        </div>
+
+        <div class="collage-box box-center" id="boxCenter">
+          <h2 class="activity-title" id="detailTitle">咖波公仔迴力車</h2>
+          <p class="activity-desc" id="detailDesc">推出A、B兩款超萌郵車周邊，由咖波郵差與波波鴿駕駛經典綠色郵車。</p>
+        </div>
+
+        <div class="collage-box box-bottom-right" id="stampBtn" title="點擊蓋章收藏">
+          <div class="stamp-circle" id="stampText">
+            <span>點擊</span>
+            <span>蓋章認證</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const collabData = [
+      { "合作單位_機關": "中華郵政", "活動_項目名稱": "咖波公仔迴力車", "領域_類別": "郵政與交通", "亮點簡介": "推出A、B兩款超萌郵車周邊，由咖波郵差與波波鴿駕駛經典綠色郵車。" },
+      { "合作單位_機關": "交通部", "活動_項目名稱": "郵票小全張", "領域_類別": "郵政與交通", "亮點簡介": "發行特種郵票（特765），設計咖波送信及體驗台灣在地日常風情之圖樣。" },
+      { "合作單位_機關": "台中市政府文化局", "活動_項目名稱": "綠美圖咖波借閱證", "領域_類別": "文化與教育", "亮點簡介": "慶祝全新地標「台中綠美圖」開館，限量發行8萬張聯名借閱證（個人與家庭證）。" },
+      { "合作單位_機關": "台中市政府環保局", "活動_項目名稱": "台中市世界海洋日聯名票卡夾", "領域_類別": "環境保護", "亮點簡介": "結合環保再生，材質高達70%來自回收海洋保麗龍、浮球與寶特瓶製作而成。" },
+      { "合作單位_機關": "文策院 (TAICCA)", "活動_項目名稱": "日本授權展 (Licensing Japan)", "領域_類別": "文化與地方盛事", "亮點簡介": "籌組台灣館代表台灣優秀原創IP前進東京，成功在國際展會上跨國圈粉。" },
+      { "合作單位_機關": "中興文化創意園區", "活動_項目名稱": "十週年環島感謝祭（宜蘭站）", "領域_類別": "文化與地方盛事", "亮點簡介": "出道10週年全台環島感謝市集宜蘭站，包含限定周邊與人偶見面會朝聖熱潮。" },
+      { "合作單位_機關": "台南市政府", "活動_項目名稱": "臺南動起來，400咖拉棒！（全民趣味路跑）", "領域_類別": "文化與地方盛事", "亮點簡介": "適逢臺南400體育慶典，邀請咖波擔任路跑代言人，吸引大批粉絲齊聚完賽。" },
+      { "合作單位_機關": "高雄捷運公司", "活動_項目名稱": "期間限定《咖波號》彩繪列車", "領域_類別": "大眾運輸", "亮點簡介": "咖波化身超萌高捷站長與好友登上紅線彩繪列車，美麗島站設立專屬商品館及集章活動。" },
+      { "合作單位_機關": "高雄市政府 / 高捷", "活動_項目名稱": "海洋派對．高雄聯萌", "領域_類別": "大眾運輸 / 地方觀光", "亮點簡介": "咖波與蜜柑站長跨界合體，推出輕軌彩繪列車與愛河灣巨大咖波充氣裝置、限量周邊。" },
+      { "合作單位_機關": "新北市政府觀光旅遊局", "活動_項目名稱": "新北金好住觀光產業展售會 & 聯名主題房", "領域_類別": "地方觀光 / 旅宿合作", "亮點簡介": "於華山辦大型展售快閃，並宣布攜手新北優良旅宿推出全台首創「咖波聯名主題房」。" },
+      { "合作單位_機關": "新北市政府衛生局", "活動_項目名稱": "菸害防制與健康圖像合作", "領域_類別": "公共衛生 / 衛教宣導", "亮點簡介": "擔任健康代言人推出「防菸小尖兵」動畫短片及健康小學堂官方圖像授權。" },
+      { "合作單位_機關": "新北市政府衛生局 / 消防局", "活動_項目名稱": "防菸動畫與消防滅火器教學插畫", "領域_類別": "政令與教育宣導", "亮點簡介": "非商售宣導。以幽默插畫傳達正確滅火器口訣與遠離菸害觀念，拉近與民眾距離。" },
+      { "合作單位_機關": "喜憨兒社會福利基金會", "活動_項目名稱": "公益限定野餐墊與悠遊卡", "領域_類別": "公益團體跨界", "亮點簡介": "限量公益授權，作為民眾捐款或支持特定公益項目的回饋禮，不公開商業販售。" },
+      { "合作單位_機關": "弘道老人福利基金會", "活動_項目名稱": "公益關懷圖像授權", "領域_類別": "公益團體跨界", "亮點簡介": "授權圖像用於高齡關懷與長照宣導文宣、限定紀念品，用萌力引導社會大眾關注高齡議題。" },
+      { "合作單位_機關": "台中市環保局", "活動_項目名稱": "寶之林海廢再生DIY與集章", "領域_類別": "地方文創與活動", "亮點簡介": "高度區域限定的小型單日社區市集活動，於北屯寶之林園區內進行手作DIY與趣味集章。" },
+      { "合作單位_機關": "民間主辦 / 各大展會", "活動_項目名稱": "專業展會限定（如TTF玩具展、國際咖啡展）", "領域_類別": "特定展會快閃", "亮點簡介": "單一攤位限定的短期跨界。如咖啡展奶泡貓咖啡快閃，或TTF推出極限量設計師聯名公仔。" },
+      { "合作單位_機關": "清心福全", "活動_項目名稱": "奇幻森林探險聯名企劃", "領域_類別": "連鎖手搖飲跨界", "亮點簡介": "全台門市推出多波段360度全彩聯名紙杯，並祭出咖波造型木魚、相框磁吸燈、不鏽鋼變色杯與3D立體小吊飾等限量加價購周邊。" }
+    ];
+
+    const listEl = document.getElementById("activityList");
+    const filterBarEl = document.getElementById("filterBar");
+    const stampBtn = document.getElementById("stampBtn");
+    const stampText = document.getElementById("stampText");
+
+    let currentIndex = 0;
+    let currentFilter = "全部";
+    const stampedSet = new Set();
+    const categories = ["全部", "交通觀光", "文化地方", "公益衛教", "環保與其他"];
+
+    function matchCategory(item, filter) {
+      if (filter === "全部") return true;
+      const cat = item["領域_類別"];
+      if (filter === "交通觀光") return cat.includes("交通") || cat.includes("運輸") || cat.includes("觀光");
+      if (filter === "文化地方") return cat.includes("文化") || cat.includes("地方");
+      if (filter === "公益衛教") return cat.includes("公益") || cat.includes("衛生") || cat.includes("宣導");
+      if (filter === "環保與其他") return cat.includes("環境") || cat.includes("展會") || cat.includes("手搖飲");
+      return true;
+    }
+
+    function renderFilters() {
+      filterBarEl.innerHTML = categories.map(cat =>
+        `<button class="filter-btn ${cat === currentFilter ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    window.setFilter = function(cat) {
+      currentFilter = cat;
+      renderFilters();
+      renderList();
+    };
+
+    function renderList() {
+      listEl.innerHTML = "";
+      collabData.forEach((item, index) => {
+        if (!matchCategory(item, currentFilter)) return;
+        const div = document.createElement("div");
+        div.className = `list-item ${index === currentIndex ? "active" : ""}`;
+        div.innerHTML = `
+          <div class="item-main">
+            <span class="item-agency">${item["合作單位_機關"]}</span>
+            <span class="item-title">${item["活動_項目名稱"]}</span>
+          </div>
+        `;
+        div.onclick = () => selectItem(index);
+        listEl.appendChild(div);
+      });
+    }
+
+    function selectItem(index) {
+      currentIndex = index;
+      const item = collabData[index];
+      const boxes = document.querySelectorAll(".collage-box");
+      boxes.forEach(b => b.classList.add("animate"));
+
+      setTimeout(() => {
+        document.getElementById("detailIndex").textContent = `NO. ${String(index + 1).padStart(2, "0")}`;
+        document.getElementById("detailAgency").textContent = item["合作單位_機關"];
+        document.getElementById("detailCategory").textContent = item["領域_類別"];
+        document.getElementById("detailTitle").textContent = item["活動_項目名稱"];
+        document.getElementById("detailDesc").textContent = item["亮點簡介"];
+        document.getElementById("detailUrl").textContent = `https://capoo-collab.tw/project/${index + 1}`;
+        updateStampUI();
+        boxes.forEach(b => b.classList.remove("animate"));
+      }, 140);
+
+      renderList();
+    }
+
+    function updateStampUI() {
+      if (stampedSet.has(currentIndex)) {
+        stampBtn.classList.add("stamped");
+        stampText.innerHTML = `<span>🐾 已朝聖</span><span>肉肉GET!</span>`;
+      } else {
+        stampBtn.classList.remove("stamped");
+        stampText.innerHTML = `<span>點擊</span><span>蓋章認證</span>`;
+      }
+    }
+
+    stampBtn.onclick = () => {
+      if (stampedSet.has(currentIndex)) {
+        stampedSet.delete(currentIndex);
+      } else {
+        stampedSet.add(currentIndex);
+      }
+      updateStampUI();
+    };
+
+    renderFilters();
+    renderList();
+    selectItem(0);
+  </script>
+</body>
+</html>
